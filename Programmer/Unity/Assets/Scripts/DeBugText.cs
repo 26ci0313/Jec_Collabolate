@@ -38,6 +38,7 @@ public class DebugText : MonoBehaviour
            $"キャラクターステータス\n" +
             $"プレイヤーのHP:{defaultPlayerHP} プレイヤーの攻撃力:{defaultPlayerAtk} プレイヤーの防御力:{defaultPlayerDef}\n" +
             $"ボスのHP:{defaultBossHP} ボスの攻撃力:{defaultBossAtk} ボスの防御力:{defaulBossDef}\n\n" +
+            $"プレイヤーの残りHP:{playerClass.player.hp}\n" +
             $"プレイヤーの状態:{playerClass.player.state}\n" +
             $"プレイヤーの速度:{playerClass.player.speed}\n" +
             $"攻撃しているか:{playerClass.player.attackState}\n" +

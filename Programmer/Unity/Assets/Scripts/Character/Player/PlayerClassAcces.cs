@@ -17,6 +17,15 @@ public class PlayerClass
     public enum AttackState { OnAttack, OffAttack }
     public AttackState attackState = AttackState.OffAttack;
 
+    /// <summary>--------------------------------------------------------------------------------------
+    /// プレイヤー被ダメージ処理
+    /// </summary>
+    /// <param name="damage"></param>
+    public void Damage(int damage)
+    {
+        hp -= damage;// プレイヤーHPをボスの攻撃力分だけ減らす
+    }
+
     public float Atack(float magnification)
     {
         return atackpower * magnification;
@@ -34,5 +43,10 @@ public class PlayerClassAcces : MonoBehaviour
         player.difensepower = playerstatus.difensepower;
         player.speed = playerstatus.speed;
         Debug.Log("プレイヤーのHP" + player.hp + "プレイヤーの攻撃力" + player.atackpower + "プレイヤーの防御力" + player.difensepower);
+    }
+
+    public void ApplyDamage(int damage)// 引数はボスの攻撃力が入る
+    {
+        player.Damage(damage);
     }
 }

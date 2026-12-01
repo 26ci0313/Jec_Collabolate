@@ -15,8 +15,10 @@ public class Turret : MonoBehaviour
     [SerializeField] private float bulletSpeed = 20f;   // 弾の速度
     void Update()
     {
-        transform.position = playerTr.position + new Vector3(3, 5, 3); ;
-
+        if (playerTr != null)
+        {
+            transform.position = playerTr.position + new Vector3(3, 5, 3);
+        }
         Transform target = DetermineTarget();
 
         // 2. ターゲットの方向を向く

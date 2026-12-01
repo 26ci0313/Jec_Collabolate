@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scale: 2
   hp: 100
-  atackpower: 20
+  atackpower: 10
   difensepower: 10
   speed: 0

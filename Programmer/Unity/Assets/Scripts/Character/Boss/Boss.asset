@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Boss
   m_EditorClassIdentifier: 
   scale: 10
-  hp: 1000
+  hp: 10000
   atackpower: 10
   difensepower: 2
   speed: 0

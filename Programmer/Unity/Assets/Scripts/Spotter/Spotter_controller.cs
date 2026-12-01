@@ -59,7 +59,7 @@ public class Spotter_controller : MonoBehaviour
             }
             tmp += Time.deltaTime;
         }
-        else if (playerClass.player.spoterstate == PlayerClass.SpotterState.unarmed) // if‚©‚çelse if‚É‚µ‚Ä”r‘¼‚É‚·‚é‚ÆˆÀ‘S‚Å‚·
+        else if (playerClass.player.spoterstate == PlayerClass.SpotterState.unarmed)
         {
             if (tmp > afterscopeDeray)
             {

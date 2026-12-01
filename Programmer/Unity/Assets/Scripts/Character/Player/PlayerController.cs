@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +17,7 @@ public class PlayerController : MonoBehaviour
     [Header("攻撃頻度")]
     [SerializeField] float attackSpan = 1;
     private float delta = 0;
+    private float moveInput;
     void Start()
     {
         // プレイヤーと円の中心との位置の差を求める
@@ -64,6 +66,12 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
+    void OnMove(InputValue value)
+    {
+        Vector2 input = value.Get<Vector2>();
+        moveInput = input.x;
+    }
     void Update()
     {
         if (playerClass.player.state == PlayerClass.State.death || playerClass.player.state == PlayerClass.State.stun)
@@ -88,7 +96,14 @@ public class PlayerController : MonoBehaviour
         //移動処理&方向処理---------------------------------------------------------------
 
         // 左右キーの入力取得
-        float input = Input.GetAxisRaw("Horizontal");
+        float input = moveInput;
+
+        //スティックのデッドゾーン的なやつ
+        if (Mathf.Abs(input) < 0.2f)
+        {
+            input = 0f;
+        }
+
         // 入力方向に応じて角度を変化させる
         angle += playerClass.player.speed * input * Time.deltaTime;
 

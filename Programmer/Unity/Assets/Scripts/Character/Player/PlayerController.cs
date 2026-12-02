@@ -6,7 +6,10 @@ public class PlayerController : MonoBehaviour
 {
     public PlayerClassAcces playerClass;
     public BossClassAcces bossClass;
-    public Turret turret;
+    [Header("攻撃指令を受けるタレットをアタッチ")]
+    public Turret[] turret;
+    public Mortar_shell[] mortar_Shells;
+    public Cannon[] cannons;
     private float angle; // 円周上の現在位置
     private float targetY = -0.9f;
     [SerializeField] private Transform center; // 円の中心
@@ -14,9 +17,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float radius = 40f;
     [Header("基本の移動速度")]
     [SerializeField] public float defaultwarkspeed = 1.0f;
-    [Header("攻撃頻度")]
-    [SerializeField] float attackSpan = 1;
-    private float delta = 0;
+    private float turretgo = 0;
+    private float mortargo = 0;
+    private float cannongo = 0;
     private float moveInput;
     void Start()
     {
@@ -85,13 +88,36 @@ public class PlayerController : MonoBehaviour
         }
         if (playerClass.player.attackState == PlayerClass.AttackState.OnAttack)
         {
-            delta += Time.deltaTime;
+            turretgo += Time.deltaTime;
+            mortargo += Time.deltaTime;
+            cannongo += Time.deltaTime;
         }
-        if (attackSpan < delta)
+        if (playerClass.player.turretattackspan < turretgo)
         {
-            Transform target = turret.DetermineTarget();
-            delta = 0;
-            turret.ShootAt(target);
+            for (int t = 0; t < turret.Length; ++t)
+            {
+                Transform target = turret[t].DetermineTarget();
+                turretgo = 0;
+                turret[t].ShootAt(target);
+            }
+        }
+        if (playerClass.player.mortarattackspan < mortargo)
+        {
+            for (int m = 0; m < mortar_Shells.Length; ++m)
+            {
+                Transform target = mortar_Shells[m].boss;
+                mortargo = 0;
+                mortar_Shells[m].ShootAt(target);
+            }
+        }
+        if (playerClass.player.cannonattackspan < cannongo)
+        {
+            for (int c = 0; c < cannons.Length; ++c)
+            {
+                Transform target = cannons[c].DetermineTarget();
+                cannongo = 0;
+                cannons[c].ShootAt(target);
+            }
         }
         //移動処理&方向処理---------------------------------------------------------------
 

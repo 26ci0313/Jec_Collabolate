@@ -5,6 +5,9 @@ public class PlayerClass
     public int hp = 0;
     public int atackpower = 0;
     public int difensepower = 0;
+    public float turretattackspan = 0;
+    public float mortarattackspan = 0;
+    public float cannonattackspan = 0;
     public float speed = 0;
 
     public enum Direction { left, center, right };
@@ -41,6 +44,10 @@ public class PlayerClassAcces : MonoBehaviour
         player.hp = playerstatus.hp;
         player.atackpower = playerstatus.atackpower;
         player.difensepower = playerstatus.difensepower;
+        player.turretattackspan = playerstatus.turretattackspan;
+        player.mortarattackspan = playerstatus.mortarattackspan;
+        player.cannonattackspan = playerstatus.cannonattackspan;
+
         player.speed = playerstatus.speed;
         Debug.Log("プレイヤーのHP" + player.hp + "プレイヤーの攻撃力" + player.atackpower + "プレイヤーの防御力" + player.difensepower);
     }

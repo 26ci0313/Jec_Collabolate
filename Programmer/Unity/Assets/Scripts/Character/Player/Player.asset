@@ -16,4 +16,7 @@ MonoBehaviour:
   hp: 100
   atackpower: 10
   difensepower: 10
+  turretattackspan: 0.2
+  mortarattackspan: 3
+  cannonattackspan: 2
   speed: 0

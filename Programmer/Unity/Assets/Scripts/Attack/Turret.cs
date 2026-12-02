@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Turret : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class Turret : MonoBehaviour
     [SerializeField] private float bulletSpeed = 20f;   // íeÇÃë¨ìx
     void Update()
     {
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        {
+            ShootAt(bossCenter);
+        }
         if (playerTr != null)
         {
             transform.position = playerTr.position + new Vector3(3, 5, 3);
@@ -79,7 +84,7 @@ public class Turret : MonoBehaviour
         if (rb != null)
         {
             Vector3 shootDirection = (target.position - firePoint.position).normalized;
-            rb.linearVelocity = shootDirection * bulletSpeed; // Å¶Unity 6ñ¢ñûÇÃèÍçáÇÕ rb.velocity ÇégÇ¡ÇƒÇ≠ÇæÇ≥Ç¢
+            rb.linearVelocity = shootDirection * bulletSpeed;
         }
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    private float damage = 1;
+    [SerializeField] private float damage = 1;
 
     private void OnTriggerEnter(Collider other)
     {

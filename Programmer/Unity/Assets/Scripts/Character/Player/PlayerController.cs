@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,10 +16,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float radius = 40f;
     [Header("Šî–{‚ÌˆÚ“®‘¬“x")]
     [SerializeField] public float defaultwarkspeed = 1.0f;
+<<<<<<< HEAD
     private float turretgo = 0;
     private float mortargo = 0;
     private float cannongo = 0;
     private float moveInput;
+=======
+    [Header("UŒ‚•p“x")]
+    [SerializeField] float attackSpan = 1;
+    private float delta = 0;
+>>>>>>> parent of d7d815d (ã‚¸ãƒ§ã‚¤ã‚³ãƒ³ã®ã‚¹ãƒ†ã‚£ãƒƒã‚¯å…¥åŠ›ã®å¯¾å¿œ)
     void Start()
     {
         // ƒvƒŒƒCƒ„[‚Æ‰~‚Ì’†S‚Æ‚ÌˆÊ’u‚Ì·‚ğ‹‚ß‚é
@@ -69,12 +74,6 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
-
-    void OnMove(InputValue value)
-    {
-        Vector2 input = value.Get<Vector2>();
-        moveInput = input.x;
-    }
     void Update()
     {
         if (playerClass.player.state == PlayerClass.State.death || playerClass.player.state == PlayerClass.State.stun)
@@ -122,14 +121,7 @@ public class PlayerController : MonoBehaviour
         //ˆÚ“®ˆ—&•ûŒüˆ—---------------------------------------------------------------
 
         // ¶‰EƒL[‚Ì“ü—Íæ“¾
-        float input = moveInput;
-
-        //ƒXƒeƒBƒbƒN‚Ìƒfƒbƒhƒ][ƒ““I‚È‚â‚Â
-        if (Mathf.Abs(input) < 0.2f)
-        {
-            input = 0f;
-        }
-
+        float input = Input.GetAxisRaw("Horizontal");
         // “ü—Í•ûŒü‚É‰‚¶‚ÄŠp“x‚ğ•Ï‰»‚³‚¹‚é
         angle += playerClass.player.speed * input * Time.deltaTime;
 

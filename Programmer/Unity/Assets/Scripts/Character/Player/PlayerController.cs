@@ -25,6 +25,9 @@ public class PlayerController : MonoBehaviour
     [Header("�U���p�x")]
     [SerializeField] float attackSpan = 1;
     private float delta = 0;
+<<<<<<< HEAD
+>>>>>>> parent of d7d815d (ジョイコンのスティック入力の対応)
+=======
 >>>>>>> parent of d7d815d (ジョイコンのスティック入力の対応)
     void Start()
     {
